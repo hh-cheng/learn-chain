@@ -1,0 +1,15 @@
+syntax = "proto3";
+package learnchain.learnchain.module.v1;
+
+import "cosmos/app/v1alpha1/module.proto";
+
+option go_package = "learn-chain/x/learnchain/types";
+
+// Module is the config object for the module.
+message Module {
+  option (cosmos.app.v1alpha1.module) = {go_import: "learn-chain/x/learnchain"};
+
+  // authority defines the custom module authority.
+  // If not set, defaults to the governance module.
+  string authority = 1;
+}

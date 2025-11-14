@@ -1,0 +1,13 @@
+syntax = "proto3";
+package learnchain.learnchain.v1;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "learn-chain/x/learnchain/types";
+
+// Params defines the parameters for the module.
+message Params {
+  option (amino.name) = "learnchain/x/learnchain/Params";
+  option (gogoproto.equal) = true;
+}
