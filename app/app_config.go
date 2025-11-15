@@ -3,6 +3,8 @@ package app
 import (
 	_ "learn-chain/x/learnchain/module"
 	learnchainmoduletypes "learn-chain/x/learnchain/types"
+	_ "learn-chain/x/mytoken/module"
+	mytokenmoduletypes "learn-chain/x/mytoken/types"
 	"time"
 
 	runtimev1alpha1 "cosmossdk.io/api/cosmos/app/runtime/v1alpha1"
@@ -83,7 +85,7 @@ var (
 		{Account: nft.ModuleName},
 		{Account: ibctransfertypes.ModuleName, Permissions: []string{authtypes.Minter, authtypes.Burner}},
 		{Account: icatypes.ModuleName},
-	}
+		{Account: mytokenmoduletypes.ModuleName, Permissions: []string{authtypes.Minter, authtypes.Burner, authtypes.Staking}}}
 
 	// blocked account addresses
 	blockAccAddrs = []string{
@@ -126,6 +128,7 @@ var (
 						ibcexported.ModuleName,
 						// chain modules
 						learnchainmoduletypes.ModuleName,
+						mytokenmoduletypes.ModuleName,
 						// this line is used by starport scaffolding # stargate/app/beginBlockers
 					},
 					EndBlockers: []string{
@@ -135,6 +138,7 @@ var (
 						group.ModuleName,
 						// chain modules
 						learnchainmoduletypes.ModuleName,
+						mytokenmoduletypes.ModuleName,
 						// this line is used by starport scaffolding # stargate/app/endBlockers
 					},
 					// The following is mostly only needed when ModuleName != StoreKey name.
@@ -172,6 +176,7 @@ var (
 						icatypes.ModuleName,
 						// chain modules
 						learnchainmoduletypes.ModuleName,
+						mytokenmoduletypes.ModuleName,
 						// this line is used by starport scaffolding # stargate/app/initGenesis
 					},
 				}),
@@ -271,6 +276,10 @@ var (
 			{
 				Name:   learnchainmoduletypes.ModuleName,
 				Config: appconfig.WrapAny(&learnchainmoduletypes.Module{}),
+			},
+			{
+				Name:   mytokenmoduletypes.ModuleName,
+				Config: appconfig.WrapAny(&mytokenmoduletypes.Module{}),
 			},
 			// this line is used by starport scaffolding # stargate/app/moduleConfig
 		},

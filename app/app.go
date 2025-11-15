@@ -47,6 +47,7 @@ import (
 
 	"learn-chain/docs"
 	learnchainmodulekeeper "learn-chain/x/learnchain/keeper"
+	mytokenmodulekeeper "learn-chain/x/mytoken/keeper"
 )
 
 const (
@@ -101,6 +102,7 @@ type App struct {
 	// simulation manager
 	sm               *module.SimulationManager
 	LearnchainKeeper learnchainmodulekeeper.Keeper
+	MytokenKeeper    mytokenmodulekeeper.Keeper
 }
 
 func init() {
@@ -174,6 +176,7 @@ func New(
 		&app.CircuitBreakerKeeper,
 		&app.ParamsKeeper,
 		&app.LearnchainKeeper,
+		&app.MytokenKeeper,
 	); err != nil {
 		panic(err)
 	}
